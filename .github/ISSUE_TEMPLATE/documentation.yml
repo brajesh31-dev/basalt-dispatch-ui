@@ -1,0 +1,22 @@
+name: Documentation or installation issue
+description: Report a stale guide, incorrect package example, or missing instruction.
+title: "[Docs]: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Documentation URL and affected section
+      placeholder: INSTALL.md, standalone offline installation
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you try and what happened?
+      description: Include the version and channel if applicable. Remove registry tokens and private details.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would make the instruction clearer?
