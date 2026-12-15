@@ -1,0 +1,23 @@
+name: Accessibility or input problem
+description: Report a focus, keyboard, touch, label, or motion issue.
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Instrument, URL or version, and environment
+      placeholder: Dispatch routes, live standalone link, keyboard on Chromium, reduced motion on
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Starting focus, exact actions, expected and observed result
+      description: Include the control label and whether its value, announcement or focus changed.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison, if available
+      description: Note whether it happens on both the gallery and the direct demo. No personal or identifying information is needed.
