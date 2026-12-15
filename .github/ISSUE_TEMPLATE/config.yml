@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup and troubleshooting
+    url: https://github.com/brajesh31-dev/basalt-dispatch-ui/blob/main/SUPPORT.md
+    about: Check install, browser, and demo troubleshooting before filing a new issue.
+  - name: Report a security vulnerability privately
+    url: https://github.com/brajesh31-dev/basalt-dispatch-ui/security/advisories/new
+    about: Do not describe a vulnerability or include credentials in a public issue.
