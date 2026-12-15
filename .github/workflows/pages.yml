@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24'
-      - run: npm ci --ignore-scripts && npm test && npm audit --audit-level=high
+      - run: npm ci --ignore-scripts && npm test && node scripts/check-docs.mjs && npm audit --audit-level=high
       - name: Chrome interaction tests
         run: npm run build && CHROMIUM_BIN=/usr/bin/google-chrome npm run test:browser
       - name: Build exact-source Pages files
