@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Committed route example · Basalt Dispatch</title>
+<style>
+body{background:#202b26;color:#eef4ed;font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}
+a{color:#f2dca5}output{display:block;border:1px solid #91a888;border-radius:.5rem;padding:.7rem;margin-top:1rem}
+</style>
+<main>
+  <p><a href="../../">Return to the dispatch desk</a></p>
+  <h1>Follow a committed assignment</h1>
+  <p>Use DX-091 to compare review, Cancel, Commit, and Undo. The host readout only reflects accepted route events. This demo never submits a record.</p>
+  <basalt-routes></basalt-routes>
+  <form id="sample-route">
+    <input type="hidden" name="rack">
+    <output id="host-route"></output>
+  </form>
+</main>
+<script type="module">
+  import '../../dispatch-routes/dispatch-routes.js';
+  const instrument = document.querySelector('basalt-routes');
+  const form = document.querySelector('#sample-route');
+  const output = document.querySelector('#host-route');
+  function update(routes, operation) {
+    const rack = routes['DX-091'];
+    form.elements.rack.value = rack;
+    output.textContent = 'DX-091: Rack ' + rack.toUpperCase() + ' (' + operation + ').';
+  }
+  update(instrument.value, 'initial');
+  instrument.addEventListener('basalt-route-change', ({ detail }) => update(detail.routes, detail.operation));
+</script>
+</html>
