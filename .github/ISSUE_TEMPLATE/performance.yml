@@ -1,0 +1,22 @@
+name: Rendering or performance issue
+description: Report slow startup, a repeated animation hitch, or unexpected drawing at rest.
+title: "[Performance]: "
+body:
+  - type: input
+    id: setup
+    attributes:
+      label: Instrument, source version, browser, viewport, and input
+    validations:
+      required: true
+  - type: textarea
+    id: sequence
+    attributes:
+      label: Short repeatable sequence and observed behavior
+      description: State whether the delay is on initial loading or during an interaction. Use fictional numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: Comparisons you tried
+      description: Compare gallery with standalone and normal with reduced motion while keeping inputs and browser constant.
