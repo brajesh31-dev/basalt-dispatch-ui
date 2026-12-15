@@ -1,9 +1,14 @@
 # Basalt Dispatch UI
 
-Original independent browser widgets by Brajesh Kumar.
+> Three native front-end instruments for fictional route assignments, weighted check digits, and dividing twelve sample items. No runtime service, real scanner, or equipment control.
 
-- [Dispatch routes](dispatch-routes/)
-- [Code check](code-check/)
-- [Batch divider](batch-divider/)
-- [API](docs/API.md)
+- [README](README.md)
+- [Installation](INSTALL.md)
+- [Quickstart](QUICKSTART.md)
+- [Public API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Accessibility](ACCESSIBILITY.md)
 - [Verification](docs/VERIFICATION.md)
+- [Release](RELEASE.md)
+- [Working dispatch example](examples/vanilla-js/)
