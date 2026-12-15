@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/basalt-dispatch-ui-batch-divider",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Batch divider for independent dispatch interface demos.",
+  "exports": "./batch-divider.js",
+  "files": [
+    "batch-divider.js"
+  ]
+}
