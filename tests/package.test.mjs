@@ -22,3 +22,15 @@ for(const [dir,tags] of [['dispatch-routes',['basalt-routes']],['code-check',['b
 test('gallery and standalone demos have source targets',()=>{
  for(const [file,tag] of [['index.html','<basalt-routes>'],['dispatch-routes/index.html','./dispatch-routes.js'],['code-check/index.html','./code-check.js'],['batch-divider/index.html','./batch-divider.js'],['llms.txt','docs/API.md']])assert.ok(readFileSync(file,'utf8').includes(tag));
 });
+
+test('public metadata points to the right standalone definitions',()=>{
+ const manifest=JSON.parse(readFileSync('custom-elements.json','utf8'));
+ assert.equal(manifest.modules.length,3);
+ for(const m of manifest.modules){
+  const source=readFileSync(m.path,'utf8');
+  const d=m.declarations[0];
+  assert(source.includes(d.tagName));
+  assert(source.includes(d.events[0].name));
+  assert.equal(m.exports[0].declaration.module,m.path);
+ }
+});
