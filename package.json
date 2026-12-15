@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/basalt-dispatch-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Independent industrial enamel route and proofing components.",
+  "exports": {
+    ".": "./basalt-dispatch-ui.js",
+    "./routes": "./dispatch-routes/dispatch-routes.js",
+    "./code": "./code-check/code-check.js",
+    "./divider": "./batch-divider/batch-divider.js"
+  },
+  "files": [
+    "basalt-dispatch-ui.js",
+    "dispatch-routes/dispatch-routes.js",
+    "code-check/code-check.js",
+    "batch-divider/batch-divider.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/chromium.mjs"
+  }
+}
