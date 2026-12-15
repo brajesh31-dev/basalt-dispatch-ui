@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "docs/API.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dispatch-routes/dispatch-routes.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BasaltRoutes",
+          "tagName": "basalt-routes",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Widget-specific public state. See the API guide for value shape and accepted inputs."
+            }
+          ],
+          "events": [
+            {
+              "name": "basalt-route-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling and composed event for the documented user operation."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "basalt-routes",
+          "declaration": {
+            "name": "BasaltRoutes",
+            "module": "dispatch-routes/dispatch-routes.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "code-check/code-check.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BasaltCode",
+          "tagName": "basalt-code",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Widget-specific public state. See the API guide for value shape and accepted inputs."
+            }
+          ],
+          "events": [
+            {
+              "name": "basalt-code-check",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling and composed event for the documented user operation."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "basalt-code",
+          "declaration": {
+            "name": "BasaltCode",
+            "module": "code-check/code-check.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "batch-divider/batch-divider.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BasaltDivider",
+          "tagName": "basalt-divider",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Widget-specific public state. See the API guide for value shape and accepted inputs."
+            }
+          ],
+          "events": [
+            {
+              "name": "basalt-batch-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling and composed event for the documented user operation."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "basalt-divider",
+          "declaration": {
+            "name": "BasaltDivider",
+            "module": "batch-divider/batch-divider.js"
+          }
+        }
+      ]
+    }
+  ]
+}
