@@ -4,7 +4,7 @@ import {mkdir,readFile} from 'node:fs/promises';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const root=resolve('.');
+const root=resolve('dist');
 const server=createServer(async(req,res)=>{
  try{
   const route=new URL(req.url,'http://127.0.0.1').pathname;
@@ -93,6 +93,10 @@ try{
  await field.fill('12345670');await field.press('Enter');
  assert.match(await code.getByRole('status').textContent(),/Check digit 0 matches/);
  await field.fill('abc');await field.press('Enter');assert.equal(await code.evaluate(e=>e.value),'12345670');
+ await field.fill('0123456');await field.press('Enter');
+ assert.match(await code.getByRole('status').textContent(),/Expected check digit: 5/);
+ await field.fill('01234565');await field.press('Enter');
+ assert.match(await code.getByRole('status').textContent(),/Check digit 5 matches/);
  if(proof)await code.screenshot({path:join(proof,'code-desktop.png')});
  await p.goto(base+'/batch-divider/');
  const divider=p.locator('basalt-divider');await divider.getByRole('slider').focus();await p.keyboard.press('End');
@@ -114,6 +118,25 @@ try{
  assert.equal(await phone.locator('.carrier').getAttribute('transform'),'translate(141 0)');
  assert.equal(await phone.locator('.flash').getAttribute('opacity'),'0.12');
  if(proof)await phone.screenshot({path:join(proof,'routes-mobile-reduced.png')});
+ for(const page of [p,m]){
+  assert.equal((await page.goto(base+'/examples/vanilla-js/')).status(),200);
+  const sample=page.locator('basalt-routes');
+  const btn=sample.getByRole('button',{name:'Reassign DX-091'});
+  const recap=page.locator('#host-route');
+  const mirrored=()=>page.locator('#sample-route').evaluate(form=>new FormData(form).get('rack'));
+  assert.equal(await mirrored(),'a');
+  await btn.click();
+  await sample.getByRole('button',{name:'Cancel move'}).click();
+  assert.equal(await mirrored(),'a');
+  assert.match(await recap.textContent(),/initial/);
+  await btn.click();
+  await sample.getByRole('button',{name:'Commit move'}).click();
+  assert.equal(await mirrored(),'b');
+  await sample.getByRole('button',{name:'Undo last move'}).click();
+  assert.equal(await mirrored(),'a');
+  assert.match(await recap.textContent(),/undo/);
+  assert.deepEqual(await page.evaluate(()=>['routes','code','divider'].filter(k=>customElements.get('basalt-'+k))),['routes']);
+ }
  for(const route of ['/','/dispatch-routes/','/code-check/','/batch-divider/'])assert.equal((await fetch(base+route)).status,200);
  assert.deepEqual(errors,[]);
  console.log('Chromium passed: four routes, native keyboard and 390px taps, unique IDs, review/cancel/no-op/commit/undo, all docking layers, arithmetic and reduced motion.');
