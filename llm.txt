@@ -1,0 +1,3 @@
+# Basalt Dispatch UI
+
+See [llms.txt](llms.txt) for the integration index.
