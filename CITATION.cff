@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the release you tested."
+title: "Basalt Dispatch UI"
+type: software
+authors:
+  - given-names: "Brajesh"
+    family-names: "Kumar"
+repository-code: "https://github.com/brajesh31-dev/basalt-dispatch-ui"
+url: "https://github.com/brajesh31-dev/basalt-dispatch-ui/releases/tag/v1.0.0"
+version: "1.0.0"
+license: MIT
