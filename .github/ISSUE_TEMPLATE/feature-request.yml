@@ -1,0 +1,18 @@
+name: Feature or integration proposal
+description: Propose a concrete improvement with a use case and a way to test it.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who needs this and what is difficult today?
+      description: Name the relevant instrument or integration and describe the existing workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Suggested behavior and how you would test it
+      description: Include effects on keyboard and touch paths, events, reduced motion and existing installation if relevant.
+    validations:
+      required: true
