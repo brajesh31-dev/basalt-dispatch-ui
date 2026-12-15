@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/basalt-dispatch-ui-dispatch-routes",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Dispatch routes for independent dispatch interface demos.",
+  "exports": "./dispatch-routes.js",
+  "files": [
+    "dispatch-routes.js"
+  ]
+}
